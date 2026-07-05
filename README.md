@@ -1,1 +1,1 @@
-# AI-Based-Traffic-Monitoring-Platform
+# AI-Traffic-Monitoring-Platform
