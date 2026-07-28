@@ -1,0 +1,325 @@
+/* --------------------------------------------------------------------------
+   Traffic Analytics Dashboard Styles
+   -------------------------------------------------------------------------- */
+
+.analytics-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+
+
+.header-title-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-icon-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+}
+
+.header-text h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.header-text p {
+    font-size: 12px;
+    color: #8e9cb0;
+    margin-top: 2px;
+}
+
+.header-timestamp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #10b981;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Top 5 Stat Cards Grid */
+.analytics-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.analytics-stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--border-radius-card);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analytics-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.stat-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.stat-icon-wrapper.blue {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.stat-icon-wrapper.green {
+    background: linear-gradient(135deg, #059669, #10b981);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.stat-icon-wrapper.orange {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.stat-icon-wrapper.purple {
+    background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.stat-icon-wrapper.cyan {
+    background: linear-gradient(135deg, #0284c7, #06b6d4);
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 2px 0;
+}
+
+.stat-subtext {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* Middle Row Layout (Vehicle Count Over Time & Traffic by Vehicle Type) */
+.analytics-middle-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 16px;
+}
+
+.analytics-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--border-radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.analytics-card-header {
+    margin-bottom: 16px;
+}
+
+.analytics-card-header h3 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.chart-container-large {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}
+
+/* Vehicle Distribution Section */
+.vehicle-distribution-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 250px;
+    gap: 16px;
+}
+
+.donut-chart-wrapper {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+}
+
+.donut-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.donut-center-text h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.donut-center-text span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.vehicle-legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.legend-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.blue { background-color: #3b82f6; }
+.legend-dot.green { background-color: #10b981; }
+.legend-dot.orange { background-color: #f97316; }
+.legend-dot.purple { background-color: #8b5cf6; }
+
+.legend-stat {
+    color: #94a3b8;
+}
+
+.legend-stat strong {
+    color: #ffffff;
+    margin-right: 4px;
+    font-weight: 700;
+}
+
+/* Bottom Grid Row (3 Cards: Avg Speed, Congestion Level, Heatmap) */
+.analytics-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+.chart-container-small {
+    position: relative;
+    height: 190px;
+    width: 100%;
+}
+
+.heatmap-container {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #0b1324;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#heatmapCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1300px) {
+    .analytics-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .analytics-middle-grid {
+        grid-template-columns: 1fr;
+    }
+    .analytics-bottom-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+    .analytics-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .analytics-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+    .vehicle-distribution-content {
+        flex-direction: column;
+        height: auto;
+    }
+}
+
+@media (max-width: 550px) {
+    .analytics-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <!-- Top Row: 4 KPI Cards -->
+    <div class="kpi-cards-grid">
+        <!-- Card 1: Vehicle Count -->
+        <div class="kpi-card">
+            <div class="kpi-left">
+                <div class="kpi-icon-circle blue">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">VEHICLE COUNT</span>
+                    <h2 class="kpi-value">{{ vehicle_count }}</h2>
+                    <span class="kpi-subtext">Total Crossed</span>
+                </div>
+            </div>
+            <div class="kpi-sparkline">
+                <svg viewBox="0 0 100 40" class="sparkline blue-spark">
+                    <path d="M0 32 L20 28 L40 35 L60 22 L80 26 L100 10" fill="none" stroke="#3b82f6"
+                        stroke-width="2.5" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Card 2: Vehicle Density -->
+        <div class="kpi-card">
+            <div class="kpi-left">
+                <div class="kpi-icon-circle green">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">VEHICLE DENSITY</span>
+                    <h2 class="kpi-value">{{ vehicle_density }}</h2>
+                    <span class="kpi-subtext">Vehicles in View</span>
+                </div>
+            </div>
+            <div class="kpi-sparkline">
+                <svg viewBox="0 0 100 40" class="sparkline green-spark">
+                    <path d="M0 35 L25 30 L50 32 L75 18 L100 12" fill="none" stroke="#10b981" stroke-width="2.5" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Card 3: Congestion Level -->
+        <div class="kpi-card">
+            <div class="kpi-left">
+                <div class="kpi-icon-circle orange">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">CONGESTION LEVEL</span>
+                    <h2 class="kpi-value orange-text">{{ congestion }}</h2>
+                    <span class="kpi-subtext">Traffic Condition</span>
+                </div>
+            </div>
+            <div class="kpi-sparkline">
+                <svg viewBox="0 0 100 40" class="sparkline orange-spark">
+                    <path d="M0 30 L20 32 L40 25 L60 28 L80 18 L100 15" fill="none" stroke="#f97316"
+                        stroke-width="2.5" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Card 4: Predicted AQI -->
+        <div class="kpi-card">
+            <div class="kpi-left">
+                <div class="kpi-icon-circle purple">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+                <div class="kpi-info">
+                    <span class="kpi-label">PREDICTED AQI</span>
+                    <h2 class="kpi-value">{{ predicted_aqi }}</h2>
+                    <span class="kpi-subtext">Moderate</span>
+                </div>
+            </div>
+            <div class="kpi-sparkline">
+                <svg viewBox="0 0 100 40" class="sparkline purple-spark">
+                    <path d="M0 30 L20 34 L40 22 L60 25 L80 15 L100 8" fill="none" stroke="#8b5cf6"
+                        stroke-width="2.5" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Middle Split Row: Live Traffic Monitor + Traffic Status -->
+    <div class="middle-section-grid">
+        <!-- Live Traffic Monitoring Feed -->
+        <div class="dash-card live-feed-card">
+            <div class="card-header">
+                <div class="header-title">
+                    <span class="pulse-green-dot"></span>
+                    <span>LIVE TRAFFIC MONITORING</span>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn-sm" title="Expand View">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="video-feed-wrapper">
+                <!-- CCTV Image Feed -->
+
+                <video src="{{ url_for('static', filename='videos/traffic_output.mp4') }}" class="feed-image" controls
+                    autoplay muted loop></video>
+
+
+
+            </div>
+        </div>
+
+        <!-- Traffic Status Card -->
+
+    </div>
+
+    <!-- Bottom Charts Grid (3 Columns) -->
+    <div class="charts-three-grid">
+        <!-- Vehicle Count Chart -->
+        <div class="dash-card chart-card">
+            <div class="card-header">
+                <div class="header-title">
+                    <span>VEHICLE COUNT OVER TIME</span>
+                </div>
+            </div>
+            <div class="chart-box">
+                <canvas id="vehicleCountChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Traffic Density Chart -->
+        <div class="dash-card chart-card density-card">
+            <div class="card-header">
+                <div class="header-title">
+                    <span>TRAFFIC DENSITY</span>
+                </div>
+            </div>
+            <div class="density-body">
+                <div class="chart-donut-wrapper">
+                    <canvas id="trafficDensityChart"></canvas>
+                    <div class="donut-center-overlay">
+                        <span class="donut-num">{{ vehicle_density }}</span>
+                        <span class="donut-sub">Vehicles</span>
+                    </div>
+                </div>
+                <div class="density-legend">
+                    <div class="legend-row">
+                        <span class="legend-dot green"></span>
+                        <span class="legend-title">Low (0-10)</span>
+                        <span class="legend-perc" id="lowDensity"></span>
+                    </div>
+                    <div class="legend-row">
+                        <span class="legend-dot yellow"></span>
+                        <span class="legend-title">Medium (11-20)</span>
+                        <span class="legend-perc" id="mediumDensity"></span>
+                    </div>
+                    <div class="legend-row">
+                        <span class="legend-dot red"></span>
+                        <span class="legend-title">High (21+)</span>
+                        <span class="legend-perc" id="highDensity"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AQI Trend Chart -->
+        <div class="dash-card chart-card">
+            <div class="card-header">
+                <div class="header-title">
+                    <span>PREDICTED AQI TREND</span>
+                </div>
+            </div>
+            <div class="chart-box">
+                <canvas id="aqiTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Widgets Grid (2 Columns) -->
+    <div class="bottom-widgets-grid">
+        <!-- Recent Alerts -->
+        <div class="dash-card alert-widget-card">
+            <div class="card-header">
+                <div class="header-title">
+                    <!-- <span class="chevron-red">&gt;</span> -->
+                    <span>RECENT ALERTS</span>
+                </div>
+            </div>
+            <div class="alert-content">
+                <div class="alert-icon-box">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </div>
+                <div class="alert-info">
+                    <p class="alert-msg">High congestion detected on Main Road</p>
+                </div>
+                <span class="alert-time">10:29 AM</span>
+            </div>
+        </div>
+
+        <!-- Weather & Environment -->
+        <div class="dash-card weather-widget-card">
+            <div class="card-header">
+                <div class="header-title">
+                    <span>WEATHER & ENVIRONMENT</span>
+                </div>
+            </div>
+            <div class="weather-metrics-row">
+                <div class="weather-item">
+                    <i class="fa-solid fa-temperature-half weather-icon"></i>
+                    <div class="weather-info">
+                        <span class="weather-val">28°C</span>
+                        <span class="weather-lbl">Temperature</span>
+                    </div>
+                </div>
+
+                <div class="weather-item">
+                    <i class="fa-solid fa-droplet weather-icon blue"></i>
+                    <div class="weather-info">
+                        <span class="weather-val">65%</span>
+                        <span class="weather-lbl">Humidity</span>
+                    </div>
+                </div>
+
+                <div class="weather-item">
+                    <i class="fa-solid fa-wind weather-icon gray"></i>
+                    <div class="weather-info">
+                        <span class="weather-val">12 km/h</span>
+                        <span class="weather-lbl">Wind Speed</span>
+                    </div>
+                </div>
+
+                <div class="weather-item">
+                    <i class="fa-solid fa-leaf weather-icon green"></i>
+                    <div class="weather-info">
+                        <span class="weather-val">Good</span>
+                        <span class="weather-lbl">Air Quality</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script id="dashboard-chart-data" type="application/json">
+{
+    "labels": {{ chartLabels | tojson }},
+    "values": {{ chartValues | tojson }},
+    "density": {{ densityChart | tojson }}
+}
+</script>
+<script>
+    const chartData = JSON.parse(document.getElementById('dashboard-chart-data').textContent);
+    window.dashboardChartLabels = chartData.labels;
+    window.dashboardChartValues = chartData.values;
+    window.densityChart = chartData.density;
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

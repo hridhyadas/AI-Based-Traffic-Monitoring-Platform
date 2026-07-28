@@ -1,0 +1,396 @@
+/* --------------------------------------------------------------------------
+   Pollution & AQI Prediction Dashboard Styles
+   -------------------------------------------------------------------------- */
+
+.pollution-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* -------------------------------------------------------------
+   Top Row: 5 Stat KPI Cards
+   ------------------------------------------------------------- */
+.pollution-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.pollution-stat-card {
+    background-color: var(--bg-card, #0e172a);
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.07));
+    border-radius: var(--border-radius-card, 12px);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pollution-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.p-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.p-icon-circle.purple {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.35);
+}
+
+.p-icon-circle.green {
+    background: linear-gradient(135deg, #059669, #10b981);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.p-icon-circle.orange {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+.p-icon-circle.cyan {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+}
+
+.p-card-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.p-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #8e9cb0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.p-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    margin: 3px 0;
+}
+
+.p-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #8e9cb0;
+}
+
+.p-sub.moderate {
+    color: #eab308;
+}
+
+.p-sub.good {
+    color: #10b981;
+}
+
+/* -------------------------------------------------------------
+   Middle Grid (2 Columns: AQI Trend & Pollutant Breakdown)
+   ------------------------------------------------------------- */
+.pollution-middle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.pollution-card {
+    background-color: var(--bg-card, #0e172a);
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.07));
+    border-radius: var(--border-radius-card, 12px);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.pollution-card-header {
+    margin-bottom: 16px;
+}
+
+.pollution-card-header h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.chart-container-trend {
+    height: 240px;
+    position: relative;
+    width: 100%;
+}
+
+/* Pollutant Breakdown List */
+.pollutant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.pollutant-item {
+    display: grid;
+    grid-template-columns: 60px 1fr 90px 80px;
+    align-items: center;
+    gap: 12px;
+}
+
+.p-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.p-bar-bg {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.p-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.p-bar-fill.bar-yellow {
+    background: linear-gradient(90deg, #10b981, #eab308);
+}
+
+.p-bar-fill.bar-orange {
+    background: linear-gradient(90deg, #eab308, #f97316);
+}
+
+.p-bar-fill.bar-green {
+    background: #10b981;
+}
+
+.p-amount {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+    text-align: right;
+}
+
+.p-status {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.status-moderate {
+    color: #eab308;
+}
+
+.status-good {
+    color: #10b981;
+}
+
+.status-unhealthy {
+    color: #ef4444;
+}
+
+/* -------------------------------------------------------------
+   Bottom Grid (2 Columns: AQI Forecast & AQI Guide)
+   ------------------------------------------------------------- */
+.pollution-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* AQI Forecast 5 Cards */
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.forecast-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 14px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.forecast-card:hover {
+    border-color: rgba(234, 179, 8, 0.3);
+    background: rgba(15, 23, 42, 0.9);
+    transform: translateY(-2px);
+}
+
+.fc-day {
+    font-size: 11px;
+    color: #8e9cb0;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.fc-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: #eab308;
+    margin-bottom: 4px;
+    line-height: 1;
+}
+
+.fc-status {
+    font-size: 11px;
+    font-weight: 700;
+    color: #eab308;
+}
+
+/* AQI Guide Range Grid (6 Cards) */
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.guide-card {
+    border-radius: 8px;
+    padding: 12px 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 95px;
+    border: 1px solid transparent;
+}
+
+.guide-card.g-good {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+.guide-card.g-good .g-range,
+.guide-card.g-good .g-label {
+    color: #10b981;
+}
+
+.guide-card.g-moderate {
+    background: rgba(234, 179, 8, 0.12);
+    border-color: rgba(234, 179, 8, 0.25);
+}
+
+.guide-card.g-moderate .g-range,
+.guide-card.g-moderate .g-label {
+    color: #eab308;
+}
+
+.guide-card.g-sensitive {
+    background: rgba(249, 115, 22, 0.12);
+    border-color: rgba(249, 115, 22, 0.25);
+}
+
+.guide-card.g-sensitive .g-range,
+.guide-card.g-sensitive .g-label {
+    color: #f97316;
+}
+
+.guide-card.g-unhealthy {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.guide-card.g-unhealthy .g-range,
+.guide-card.g-unhealthy .g-label {
+    color: #ef4444;
+}
+
+.guide-card.g-very-unhealthy {
+    background: rgba(168, 85, 247, 0.12);
+    border-color: rgba(168, 85, 247, 0.25);
+}
+
+.guide-card.g-very-unhealthy .g-range,
+.guide-card.g-very-unhealthy .g-label {
+    color: #a855f7;
+}
+
+.guide-card.g-hazardous {
+    background: rgba(225, 29, 72, 0.12);
+    border-color: rgba(225, 29, 72, 0.25);
+}
+
+.guide-card.g-hazardous .g-range,
+.guide-card.g-hazardous .g-label {
+    color: #e11d48;
+}
+
+.g-range {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.g-label {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+    .pollution-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .pollution-middle-grid,
+    .pollution-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .guide-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .pollution-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

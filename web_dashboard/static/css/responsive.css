@@ -1,0 +1,187 @@
+/* --------------------------------------------------------------------------
+   Responsive & Sidebar Toggle Stylesheet
+   -------------------------------------------------------------------------- */
+
+/* Sidebar Toggle & Overlay Elements */
+.sidebar-toggle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-right: 4px;
+}
+
+.sidebar-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--blue-accent);
+}
+
+.sidebar-close-btn {
+    display: none;
+    margin-left: auto;
+    color: var(--text-secondary);
+    font-size: 18px;
+    padding: 6px;
+}
+
+.sidebar-close-btn:hover {
+    color: #ffffff;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 95;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Sidebar Smooth Transitions */
+.sidebar {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-wrapper {
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Desktop Collapsed Sidebar State */
+body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+}
+
+body.sidebar-collapsed .main-wrapper {
+    margin-left: 0;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints & Media Queries
+   -------------------------------------------------------------------------- */
+
+/* Large Tablets & Desktop Scalability (< 1200px) */
+@media (max-width: 1200px) {
+    .kpi-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-three-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablets & Mobile Navigation (< 992px) */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .sidebar-close-btn {
+        display: block;
+    }
+
+    .main-wrapper {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    body.sidebar-collapsed .sidebar {
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-collapsed .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .middle-section-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-three-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-widgets-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-feed-wrapper {
+        height: 320px;
+    }
+}
+
+/* Mobile Screens (< 640px) */
+@media (max-width: 640px) {
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .platform-titles p {
+        display: none;
+    }
+
+    .platform-titles h1 {
+        font-size: 14px;
+    }
+
+    .ai-badge {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .datetime-block {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 16px;
+    }
+
+    .kpi-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-value {
+        font-size: 22px;
+    }
+
+    .video-feed-wrapper {
+        height: 240px;
+    }
+
+    .weather-metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .feed-overlay-top-left,
+    .feed-overlay-bottom-left {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+}

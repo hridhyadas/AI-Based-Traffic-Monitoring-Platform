@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="pollution-container">
+
+    <!-- Top 5 Stat KPI Cards -->
+    <div class="pollution-stats-grid">
+
+        <!-- Card 1: Current AQI -->
+        <div class="pollution-stat-card">
+            <div class="p-icon-circle purple">
+                <i class="fa-solid fa-cloud"></i>
+            </div>
+            <div class="p-card-info">
+                <span class="p-label">CURRENT AQI</span>
+                <div class="p-value">{{ current_aqi|default(142) }}</div>
+                <span class="p-sub moderate">{{ aqi_status|default('Moderate') }}</span>
+            </div>
+        </div>
+
+        <!-- Card 2: PM2.5 -->
+        <div class="pollution-stat-card">
+            <div class="p-icon-circle green">
+                <i class="fa-solid fa-car"></i>
+            </div>
+            <div class="p-card-info">
+                <span class="p-label">PM2.5</span>
+                <div class="p-value">{{ pm25|default(58) }}</div>
+                <span class="p-sub">µg/m³</span>
+            </div>
+        </div>
+
+        <!-- Card 3: PM10 -->
+        <div class="pollution-stat-card">
+            <div class="p-icon-circle orange">
+                <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <div class="p-card-info">
+                <span class="p-label">PM10</span>
+                <div class="p-value">{{ pm10|default(98) }}</div>
+                <span class="p-sub">µg/m³</span>
+            </div>
+        </div>
+
+        <!-- Card 4: NO2 -->
+        <div class="pollution-stat-card">
+            <div class="p-icon-circle cyan">
+                <i class="fa-solid fa-flask"></i>
+            </div>
+            <div class="p-card-info">
+                <span class="p-label">NO<sub>2</sub></span>
+                <div class="p-value">{{ no2|default(24) }}</div>
+                <span class="p-sub">ppb</span>
+            </div>
+        </div>
+
+        <!-- Card 5: O3 -->
+        <div class="pollution-stat-card">
+            <div class="p-icon-circle purple">
+                <i class="fa-solid fa-cloud-sun"></i>
+            </div>
+            <div class="p-card-info">
+                <span class="p-label">O<sub>3</sub></span>
+                <div class="p-value">{{ o3|default(32) }}</div>
+                <span class="p-sub">ppb</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Middle Section: AQI Trend & Pollutant Breakdown -->
+    <div class="pollution-middle-grid">
+
+        <!-- AQI Trend Line Chart (7 Days) -->
+        <div class="pollution-card">
+            <div class="pollution-card-header">
+                <h3>AQI TREND (7 DAYS)</h3>
+            </div>
+            <div class="chart-container-trend">
+                <canvas id="aqiTrendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Pollutant Breakdown -->
+        <div class="pollution-card">
+            <div class="pollution-card-header">
+                <h3>POLLUTANT BREAKDOWN</h3>
+            </div>
+            <div class="pollutant-list">
+                {% if pollutants %}
+                    {% for item in pollutants %}
+                    <div class="pollutant-item">
+                        <span class="p-name">{{ item.name }}</span>
+                        <div class="p-bar-bg">
+                            <div class="p-bar-fill {{ item.bar_class }}" data-pct="{{ item.pct }}"></div>
+                        </div>
+                        <span class="p-amount">{{ item.val }}</span>
+                        <span class="p-status {{ item.status_class }}">{{ item.status }}</span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="pollutant-item">
+                        <span class="p-name">PM2.5</span>
+                        <div class="p-bar-bg">
+                            <div class="p-bar-fill bar-yellow" style="width: 58%;"></div>
+                        </div>
+                        <span class="p-amount">58 µg/m³</span>
+                        <span class="p-status status-moderate">Moderate</span>
+                    </div>
+                    <div class="pollutant-item">
+                        <span class="p-name">PM10</span>
+                        <div class="p-bar-bg">
+                            <div class="p-bar-fill bar-orange" style="width: 65%;"></div>
+                        </div>
+                        <span class="p-amount">98 µg/m³</span>
+                        <span class="p-status status-moderate">Moderate</span>
+                    </div>
+                    <div class="pollutant-item">
+                        <span class="p-name">NO2</span>
+                        <div class="p-bar-bg">
+                            <div class="p-bar-fill bar-green" style="width: 35%;"></div>
+                        </div>
+                        <span class="p-amount">24 ppb</span>
+                        <span class="p-status status-good">Good</span>
+                    </div>
+                    <div class="pollutant-item">
+                        <span class="p-name">SO2</span>
+                        <div class="p-bar-bg">
+                            <div class="p-bar-fill bar-green" style="width: 25%;"></div>
+                        </div>
+                        <span class="p-amount">16 ppb</span>
+                        <span class="p-status status-good">Good</span>
+                    </div>
+                    <div class="pollutant-item">
+                        <span class="p-name">CO</span>
+                        <div class="p-bar-bg">
+                            <div class="p-bar-fill bar-green" style="width: 15%;"></div>
+                        </div>
+                        <span class="p-amount">0.6 ppm</span>
+                        <span class="p-status status-good">Good</span>
+                    </div>
+                    <div class="pollutant-item">
+                        <span class="p-name">O3</span>
+                        <div class="p-bar-bg">
+                            <div class="p-bar-fill bar-orange" style="width: 45%;"></div>
+                        </div>
+                        <span class="p-amount">32 ppb</span>
+                        <span class="p-status status-moderate">Moderate</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Section: AQI Forecast & Air Quality Index Guide -->
+    <div class="pollution-bottom-grid">
+
+        <!-- AQI Forecast (5 Days) -->
+        <div class="pollution-card">
+            <div class="pollution-card-header">
+                <h3>AQI FORECAST</h3>
+            </div>
+            <div class="forecast-grid">
+                {% if forecast %}
+                    {% for fc in forecast %}
+                    <div class="forecast-card">
+                        <span class="fc-day">{{ fc.day }}</span>
+                        <span class="fc-val">{{ fc.val }}</span>
+                        <span class="fc-status">{{ fc.status }}</span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="forecast-card">
+                        <span class="fc-day">Tomorrow</span>
+                        <span class="fc-val">145</span>
+                        <span class="fc-status">Moderate</span>
+                    </div>
+                    <div class="forecast-card">
+                        <span class="fc-day">Jul 27</span>
+                        <span class="fc-val">138</span>
+                        <span class="fc-status">Moderate</span>
+                    </div>
+                    <div class="forecast-card">
+                        <span class="fc-day">Jul 28</span>
+                        <span class="fc-val">120</span>
+                        <span class="fc-status">Moderate</span>
+                    </div>
+                    <div class="forecast-card">
+                        <span class="fc-day">Jul 29</span>
+                        <span class="fc-val">110</span>
+                        <span class="fc-status">Moderate</span>
+                    </div>
+                    <div class="forecast-card">
+                        <span class="fc-day">Jul 30</span>
+                        <span class="fc-val">105</span>
+                        <span class="fc-status">Moderate</span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Air Quality Index Guide -->
+        <div class="pollution-card">
+            <div class="pollution-card-header">
+                <h3>AIR QUALITY INDEX GUIDE</h3>
+            </div>
+            <div class="guide-grid">
+                <div class="guide-card g-good">
+                    <span class="g-range">0-50</span>
+                    <span class="g-label">Good</span>
+                </div>
+                <div class="guide-card g-moderate">
+                    <span class="g-range">51-100</span>
+                    <span class="g-label">Moderate</span>
+                </div>
+                <div class="guide-card g-sensitive">
+                    <span class="g-range">101-150</span>
+                    <span class="g-label">Unhealthy for Sensitive</span>
+                </div>
+                <div class="guide-card g-unhealthy">
+                    <span class="g-range">151-200</span>
+                    <span class="g-label">Unhealthy</span>
+                </div>
+                <div class="guide-card g-very-unhealthy">
+                    <span class="g-range">201-300</span>
+                    <span class="g-label">Very Unhealthy</span>
+                </div>
+                <div class="guide-card g-hazardous">
+                    <span class="g-range">301+</span>
+                    <span class="g-label">Hazardous</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Data payload for AQI Trend Chart -->
+<script id="pollution-chart-data" type="application/json">
+{
+    "labels": {{ aqi_trend_labels|default(["Jul 19", "Jul 20", "Jul 21", "Jul 22", "Jul 23", "Jul 24", "Jul 25"]) | tojson }},
+    "values": {{ aqi_trend_values|default([132, 140, 185, 140, 155, 180, 170]) | tojson }}
+}
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="traffic-page">
+
+    <!-- Statistics Row -->
+
+    <div class="traffic-stats">
+
+        <div class="traffic-card">
+
+            <div class="traffic-icon blue">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+
+            <div class="traffic-info">
+                <span>LIVE VEHICLES</span>
+                <h2>{{ vehicle_count|default(128) }}</h2>
+                <small>Detected Now</small>
+            </div>
+
+        </div>
+
+        <div class="traffic-card">
+
+            <div class="traffic-icon green">
+                <i class="fa-solid fa-car"></i>
+            </div>
+
+            <div class="traffic-info">
+                <span>CARS</span>
+                <h2>{{ cars }}</h2>
+                <small>61%</small>
+            </div>
+
+        </div>
+
+        <div class="traffic-card">
+
+            <div class="traffic-icon yellow">
+                <i class="fa-solid fa-bus"></i>
+            </div>
+
+            <div class="traffic-info">
+                <span>Buses</span>
+                <h2>{{ buses }}</h2>
+                <small>25%</small>
+            </div>
+
+        </div>
+
+        <div class="traffic-card">
+
+            <div class="traffic-icon purple">
+                <i class="fa-solid fa-truck"></i>
+            </div>
+
+            <div class="traffic-info">
+                <span>TRUCKS</span>
+                <h2>{{ trucks }}</h2>
+                <small>14%</small>
+            </div>
+
+        </div>
+
+        
+    </div>
+
+    <div class="traffic-live-section">
+
+        <!-- Live Video -->
+
+        <div class="live-feed-card">
+
+            <div class="section-header">
+
+                <span class="live-dot"></span>
+
+                <h3>LIVE TRAFFIC FEED</h3>
+
+            </div>
+
+            <video class="traffic-video" controls autoplay muted loop>
+
+                <source src="{{ url_for('static', filename='videos/traffic_output.mp4') }}" type="video/mp4">
+
+            </video>
+
+        </div>
+
+        <!-- Detection Info -->
+
+        <div class="detection-card">
+
+            <div class="section-header">
+
+                <h3>DETECTION INFO</h3>
+
+            </div>
+
+            <div class="info-row">
+                <span>Status</span>
+                <strong>{{ congestion }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Model</span>
+                <strong>YOLOv8</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Confidence</span>
+                <strong>{{ confidence }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>FPS</span>
+                <strong>{{ fps }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Resolution</span>
+                <strong>1280 × 720</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Region</span>
+                <strong>Main Road</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Last Update</span>
+                <strong id="last-update">{{ last_update }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endblock %}

@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="database-container">
+
+    <!-- ───────────────────────────────────────────────────────────
+         KPI STATS ROW
+    ─────────────────────────────────────────────────────────────── -->
+    <div class="db-stats-grid">
+
+        <!-- Total Records -->
+        <div class="db-stat-card">
+            <div class="db-icon-circle blue">
+                <i class="fa-solid fa-database"></i>
+            </div>
+            <div class="db-stat-info">
+                <span class="db-stat-label">Total Records</span>
+                <div class="db-stat-value">{{ "{:,}".format(total_records) }}</div>
+                <span class="db-stat-sub">All Time</span>
+            </div>
+        </div>
+
+        <!-- Today's Records -->
+        <div class="db-stat-card">
+            <div class="db-icon-circle green">
+                <i class="fa-solid fa-calendar-day"></i>
+            </div>
+            <div class="db-stat-info">
+                <span class="db-stat-label">Today's Records</span>
+                <div class="db-stat-value">{{ "{:,}".format(today_records) }}</div>
+                <span class="db-stat-sub positive">Logged Today</span>
+            </div>
+        </div>
+
+        <!-- High Congestion -->
+        <div class="db-stat-card">
+            <div class="db-icon-circle orange">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="db-stat-info">
+                <span class="db-stat-label">High Congestion</span>
+                <div class="db-stat-value">{{ "{:,}".format(high_congestion) }}</div>
+                <span class="db-stat-sub">Events</span>
+            </div>
+        </div>
+
+        <!-- CSV Source -->
+        <div class="db-stat-card">
+            <div class="db-icon-circle purple">
+                <i class="fa-solid fa-file-csv"></i>
+            </div>
+            <div class="db-stat-info">
+                <span class="db-stat-label">Data Source</span>
+                <div class="db-stat-value" style="font-size:13px; font-weight:700; letter-spacing:0;">traffic_log.csv</div>
+                <span class="db-stat-sub">Live CSV</span>
+            </div>
+        </div>
+
+        <!-- Last Updated -->
+        <div class="db-stat-card">
+            <div class="db-icon-circle cyan">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+            <div class="db-stat-info">
+                <span class="db-stat-label">Last Updated</span>
+                <div class="db-stat-value" style="font-size:17px;">{{ last_updated }}</div>
+                <span class="db-stat-sub">Latest Entry</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ───────────────────────────────────────────────────────────
+         TABLE CARD
+    ─────────────────────────────────────────────────────────────── -->
+    <div class="db-table-card">
+
+        <!-- Toolbar -->
+        <div class="db-toolbar">
+            <div class="db-toolbar-left">
+                <span class="db-table-title">Data Records</span>
+                <div class="db-search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="db-search-input"
+                        placeholder="Search records..."
+                        value="{{ search }}"
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+            <div class="db-toolbar-right">
+                <button class="db-btn db-btn-filter" id="db-filter-toggle" title="Show / Hide Filters">
+                    <i class="fa-solid fa-sliders"></i>
+                    Filter
+                </button>
+                <button class="db-btn db-btn-export" id="db-export-btn" title="Export table as CSV">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                    Export
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Row -->
+        <div class="db-filter-row {% if filter_congestion %}visible{% endif %}" id="db-filter-row">
+            <label>Congestion:</label>
+            <select id="db-congestion-filter">
+                <option value="">All</option>
+                <option value="LOW"    {% if filter_congestion == "LOW"    %}selected{% endif %}>Low</option>
+                <option value="MEDIUM" {% if filter_congestion == "MEDIUM" %}selected{% endif %}>Medium</option>
+                <option value="HIGH"   {% if filter_congestion == "HIGH"   %}selected{% endif %}>High</option>
+            </select>
+            <label style="margin-left:8px;">Rows per page:</label>
+            <select id="db-per-page-select">
+                <option value="5"  {% if per_page == 5  %}selected{% endif %}>5</option>
+                <option value="10" {% if per_page == 10 %}selected{% endif %}>10</option>
+                <option value="20" {% if per_page == 20 %}selected{% endif %}>20</option>
+                <option value="50" {% if per_page == 50 %}selected{% endif %}>50</option>
+            </select>
+            {% if search or filter_congestion %}
+            <button class="db-filter-clear" id="db-clear-btn">
+                <i class="fa-solid fa-xmark"></i> Clear Filters
+            </button>
+            {% endif %}
+        </div>
+
+        <!-- Table -->
+        <div class="db-table-wrapper">
+            <table class="db-table" id="db-main-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Time</th>
+                        <th>Vehicle Count <i class="fa-solid fa-sort"></i></th>
+                        <th>Density</th>
+                        <th>Congestion <i class="fa-solid fa-sort"></i></th>
+                        <th>Cars</th>
+                        <th>Bikes</th>
+                        <th>Trucks</th>
+                        <th>Buses</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="db-tbody">
+                    {% if records %}
+                        {% for row in records %}
+                        <tr>
+                            <td class="db-id">{{ row.id }}</td>
+                            <td class="db-time">{{ row.time }}</td>
+                            <td class="db-count">{{ row.vehicle_count }}</td>
+                            <td>{{ row.density }}</td>
+                            <td>
+                                <span class="db-badge {{ row.congestion | lower }}">
+                                    {{ row.congestion }}
+                                </span>
+                            </td>
+                            <td>{{ row.cars }}</td>
+                            <td>{{ row.bikes }}</td>
+                            <td>{{ row.trucks }}</td>
+                            <td>{{ row.buses }}</td>
+                            <td>
+                                <div class="db-actions">
+                                    <button class="db-action-btn view"     title="View record"><i class="fa-regular fa-eye"></i></button>
+                                    <button class="db-action-btn download" title="Download row" onclick="exportSingleRow(this)"><i class="fa-solid fa-arrow-down"></i></button>
+                                    <button class="db-action-btn delete"   title="Delete record" onclick="deleteRow(this)"><i class="fa-regular fa-trash-can"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr class="db-empty-row">
+                            <td colspan="10">
+                                <span class="empty-icon"><i class="fa-solid fa-database"></i></span>
+                                No records found{% if search %} for "<strong>{{ search }}</strong>"{% endif %}{% if filter_congestion %} with congestion "<strong>{{ filter_congestion }}</strong>"{% endif %}
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer: Record count + Pagination -->
+        <div class="db-table-footer">
+            <div class="db-record-count">
+                {% if filtered_total > 0 %}
+                    Showing <span>{{ ((current_page - 1) * per_page) + 1 }}</span>
+                    to <span>{{ [current_page * per_page, filtered_total] | min }}</span>
+                    of <span>{{ "{:,}".format(filtered_total) }}</span> records
+                {% else %}
+                    No records to display
+                {% endif %}
+            </div>
+
+            <!-- Pagination Controls -->
+            {% if total_pages > 1 %}
+            <nav class="db-pagination" aria-label="Table pagination">
+
+                <!-- Prev -->
+                {% if current_page > 1 %}
+                <a href="{{ url_for('database', page=current_page - 1, per_page=per_page, search=search, congestion=filter_congestion) }}">
+                    <button class="db-page-btn" title="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
+                </a>
+                {% else %}
+                <button class="db-page-btn" disabled><i class="fa-solid fa-chevron-left"></i></button>
+                {% endif %}
+
+                <!-- Page numbers -->
+                {% set radius = 2 %}
+                {% set prev_shown = namespace(val=false) %}
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == 1 or p == total_pages or (p >= current_page - radius and p <= current_page + radius) %}
+                        {% if prev_shown.val and p > 1 and p > current_page - radius and p != 2 and loop.index0 > 1 %}
+                        {% endif %}
+                        {% set prev_shown.val = true %}
+                        <a href="{{ url_for('database', page=p, per_page=per_page, search=search, congestion=filter_congestion) }}">
+                            <button class="db-page-btn {{ 'active' if p == current_page else '' }}">{{ p }}</button>
+                        </a>
+                    {% else %}
+                        {% if prev_shown.val %}
+                            <span class="db-page-ellipsis">…</span>
+                            {% set prev_shown.val = false %}
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+
+                <!-- Next -->
+                {% if current_page < total_pages %}
+                <a href="{{ url_for('database', page=current_page + 1, per_page=per_page, search=search, congestion=filter_congestion) }}">
+                    <button class="db-page-btn" title="Next page"><i class="fa-solid fa-chevron-right"></i></button>
+                </a>
+                {% else %}
+                <button class="db-page-btn" disabled><i class="fa-solid fa-chevron-right"></i></button>
+                {% endif %}
+
+            </nav>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<!-- ───────────────────────────────────────────────────────────────
+     Page Scripts
+─────────────────────────────────────────────────────────────────── -->
+<script>
+(function () {
+
+    // ── Search: submit on Enter or after 400ms debounce ──────────
+    const searchInput = document.getElementById('db-search-input');
+    let searchTimer;
+    searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => submitFilters(), 400);
+    });
+    searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { clearTimeout(searchTimer); submitFilters(); }
+    });
+
+    // ── Filter toggle ─────────────────────────────────────────────
+    const filterToggle = document.getElementById('db-filter-toggle');
+    const filterRow    = document.getElementById('db-filter-row');
+    filterToggle.addEventListener('click', () => {
+        filterRow.classList.toggle('visible');
+    });
+
+    // ── Congestion dropdown change ────────────────────────────────
+    const congestionSel = document.getElementById('db-congestion-filter');
+    congestionSel.addEventListener('change', submitFilters);
+
+    // ── Per-page change ───────────────────────────────────────────
+    const perPageSel = document.getElementById('db-per-page-select');
+    perPageSel.addEventListener('change', submitFilters);
+
+    // ── Clear button ──────────────────────────────────────────────
+    const clearBtn = document.getElementById('db-clear-btn');
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+            window.location.href = '{{ url_for("database") }}';
+        });
+    }
+
+    // ── Navigate with current filter state ───────────────────────
+    function submitFilters(page) {
+        const params = new URLSearchParams();
+        const s = searchInput.value.trim();
+        const c = congestionSel.value;
+        const pp = perPageSel.value;
+        if (s)  params.set('search',     s);
+        if (c)  params.set('congestion', c);
+        if (pp) params.set('per_page',   pp);
+        params.set('page', page || 1);
+        window.location.href = '{{ url_for("database") }}?' + params.toString();
+    }
+    window.dbSubmitFilters = submitFilters;
+
+    // ── Export full table as CSV ──────────────────────────────────
+    document.getElementById('db-export-btn').addEventListener('click', () => {
+        const table = document.getElementById('db-main-table');
+        const rows  = Array.from(table.querySelectorAll('tr'));
+        const csv   = rows.map(row => {
+            const cells = Array.from(row.querySelectorAll('th, td'));
+            // Skip the last "Actions" column
+            return cells.slice(0, cells.length - 1)
+                        .map(c => '"' + c.innerText.replace(/"/g, '""').trim() + '"')
+                        .join(',');
+        }).join('\n');
+
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url  = URL.createObjectURL(blob);
+        const a    = Object.assign(document.createElement('a'), { href: url, download: 'traffic_records.csv' });
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+
+})();
+
+// ── Row-level delete (front-end only demo) ────────────────────────
+function deleteRow(btn) {
+    const row = btn.closest('tr');
+    row.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+    row.style.opacity    = '0';
+    row.style.transform  = 'translateX(20px)';
+    setTimeout(() => row.remove(), 250);
+}
+
+// ── Row-level CSV download ────────────────────────────────────────
+function exportSingleRow(btn) {
+    const row   = btn.closest('tr');
+    const cells = Array.from(row.querySelectorAll('td')).slice(0, -1);
+    const header = 'ID,Time,Vehicle Count,Density,Congestion,Cars,Bikes,Trucks,Buses';
+    const line   = cells.map(c => '"' + c.innerText.replace(/"/g, '""').trim() + '"').join(',');
+    const blob   = new Blob([header + '\n' + line], { type: 'text/csv' });
+    const url    = URL.createObjectURL(blob);
+    const a      = Object.assign(document.createElement('a'), { href: url, download: 'record.csv' });
+    a.click();
+    URL.revokeObjectURL(url);
+}
+</script>
+{% endblock %}

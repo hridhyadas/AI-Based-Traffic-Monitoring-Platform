@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="analytics-container">
+
+    <!-- Top 5 Stat KPI Cards -->
+    <div class="analytics-stats-grid">
+
+        <!-- Card 1: Total Vehicles -->
+        <div class="analytics-stat-card">
+            <div class="stat-icon-wrapper blue">
+                <i class="fa-solid fa-car"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-label">TOTAL VEHICLES</span>
+                <div class="stat-value">{{ total_vehicles }}</div>
+                <span class="stat-subtext">Today</span>
+            </div>
+        </div>
+
+        <!-- Card 2: Total Distance -->
+        <div class="analytics-stat-card">
+            <div class="stat-icon-wrapper green">
+                <i class="fa-solid fa-motorcycle"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-label">TOTAL DISTANCE</span>
+                <div class="stat-value">{{ total_distance }}</div>
+                <span class="stat-subtext">Today</span>
+            </div>
+        </div>
+
+        <!-- Card 3: Peak Hour -->
+        <div class="analytics-stat-card">
+            <div class="stat-icon-wrapper orange">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-label">PEAK HOUR</span>
+                <div class="stat-value">{{ peak_hour }}</div>
+                <span class="stat-subtext">Highest Traffic</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Middle Section: Vehicle Count Over Time & Traffic by Vehicle Type -->
+    <div class="analytics-middle-grid">
+
+        <!-- Vehicle Count Over Time Line Chart -->
+        <div class="analytics-card">
+            <div class="analytics-card-header">
+                <h3>VEHICLE COUNT OVER TIME</h3>
+            </div>
+            <div class="chart-container-large">
+                <canvas id="vehicleCountChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Traffic by Vehicle Type Donut Chart -->
+        <div class="analytics-card">
+            <div class="analytics-card-header">
+                <h3>TRAFFIC BY VEHICLE TYPE</h3>
+            </div>
+            <div class="vehicle-distribution-content">
+                <div class="donut-chart-wrapper">
+                    <canvas id="vehicleTypeChart"></canvas>
+                    <div class="donut-center-text">
+                        <h2>{{ total_vehicles }}</h2>
+                        <span>Total</span>
+                    </div>
+                </div>
+                <div class="vehicle-legend-list">
+                    <div class="legend-row">
+                        <span class="legend-name"><span class="legend-dot blue"></span> Cars</span>
+                        <span class="legend-stat"><strong>{{ car_pct }}%</strong> ({{ cars }})</span>
+                    </div>
+                    <div class="legend-row">
+                        <span class="legend-name"><span class="legend-dot green"></span> Bikes</span>
+                        <span class="legend-stat"><strong>{{ bike_pct }}%</strong> ({{ bikes }})</span>
+                    </div>
+                    <div class="legend-row">
+                        <span class="legend-name"><span class="legend-dot orange"></span> Trucks</span>
+                        <span class="legend-stat"><strong>{{ truck_pct }}%</strong> ({{ trucks }})</span>
+                    </div>
+                    <div class="legend-row">
+                        <span class="legend-name"><span class="legend-dot purple"></span> Buses</span>
+                        <span class="legend-stat"><strong>{{ bus_pct }}%</strong> ({{ buses }})</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Section: 3 Cards (Avg Speed, Congestion Level, Heatmap) -->
+    <div class="analytics-bottom-grid">
+
+        <!-- Average Speed Over Time -->
+        <div class="analytics-card">
+            <div class="analytics-card-header">
+                <h3>AVERAGE SPEED OVER TIME</h3>
+            </div>
+            <div class="chart-container-small">
+                <canvas id="avgSpeedChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Congestion Level Over Time -->
+        <div class="analytics-card">
+            <div class="analytics-card-header">
+                <h3>CONGESTION LEVEL OVER TIME</h3>
+            </div>
+            <div class="chart-container-small">
+                <canvas id="congestionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Traffic Heatmap -->
+        <div class="analytics-card">
+            <div class="analytics-card-header">
+                <h3>TRAFFIC HEATMAP</h3>
+            </div>
+            <div class="heatmap-container">
+                <canvas id="heatmapCanvas"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Data payload for charts -->
+<script id="analytics-data" type="application/json">
+{
+    "count_labels": {{ count_labels | tojson }},
+    "count_values": {{ count_values | tojson }},
+    "type_counts": {{ type_counts | tojson }},
+    "speed_labels": {{ speed_labels | tojson }},
+    "speed_values": {{ speed_values | tojson }},
+    "congestion_labels": {{ congestion_labels | tojson }},
+    "congestion_values": {{ congestion_values | tojson }}
+}
+</script>
+
+
+{% endblock %}
